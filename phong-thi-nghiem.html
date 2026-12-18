@@ -7,6 +7,9 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- MathJax: hiển thị công thức ma trận viết bằng LaTeX -->
@@ -17,7 +20,7 @@
 </head>
 <body>
 
-  <!-- ===== MENU (giống hệt nhau ở cả 7 trang) ===== -->
+  <!-- ===== MENU (giống hệt nhau ở cả 6 trang) ===== -->
   <header class="site-header">
     <a class="logo" href="index.html"><img class="logo-icon" src="assets/images/favicon.png?v=2" alt="" width="30" height="30"> MA TRẬN</a>
     <button class="menu-toggle" aria-label="Mở menu">☰</button>
@@ -27,56 +30,384 @@
       <a href="phep-toan.html">Phép toán</a>
       <a href="ung-dung-kinh-te.html">Ứng dụng kinh tế</a>
       <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
-      <a href="kho-luu-tru.html">Kho lưu trữ</a>
       <a href="tong-ket.html">Tổng kết</a>
     </nav>
   </header>
 
   <main class="container">
-    <h1>Phòng thí nghiệm quy hoạch</h1>
-    <p class="page-lead">
-      Thực hành mô hình hóa và giải bài toán <strong>Quy hoạch tuyến tính</strong> (tối đa hóa lợi nhuận hoặc tối thiểu hóa chi phí) bằng phương pháp hình học và công cụ <strong>Excel Solver</strong>.
-    </p>
+    <section class="page-hero">
+      <span class="hero-kicker">Chuyên đề 04 · Tối ưu hóa</span>
+      <h1>Phòng thí nghiệm quy hoạch</h1>
+      <p class="page-lead">
+        Trình bày ngắn gọn lý thuyết <strong>Quy hoạch tuyến tính</strong> cùng ví dụ minh họa từng bước theo dạng slide PowerPoint, kết hợp mô phỏng tương tác trực tiếp ngay bên dưới.
+      </p>
+      <div class="hero-chips">
+        <a class="hero-chip" href="#lp-slides-section">📊 Bài giảng Slide (2 phần)</a>
+        <a class="hero-chip" href="#lp-lab-section">🔬 Mô phỏng 2 biến</a>
+      </div>
+    </section>
 
-    <section>
-      <h2>Bài toán minh họa &amp; Video hướng dẫn</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Đề bài thực hành</h3>
-          <p>
-            Mô tả bài toán: Một doanh nghiệp sản xuất 2 sản phẩm \(x_1, x_2\) (nghìn sản phẩm), tìm phương án cho lợi nhuận lớn nhất (<em>nhóm có thể chỉnh sửa lại đề bài theo bài làm thực tế</em>):
-          </p>
-          \[
-            \max Z = 40x_1 + 30x_2
-          \]
-          \[
-            \text{với ràng buộc } \begin{cases}
-              2x_1 + x_2 \le 100 & \text{(giờ gia công)} \\
-              x_1 + x_2 \le 80 & \text{(nguyên liệu)} \\
-              x_1 \le 40 & \text{(nhu cầu tối đa SP 1)} \\
-              x_1 \ge 0,\; x_2 \ge 0
-            \end{cases}
-          \]
-          <p class="note" style="margin-bottom:0">
-            <strong>Gợi ý Excel Solver:</strong> Đặt biến quyết định \(x_1, x_2\) ở 2 ô, tính hàm mục tiêu bằng <code>=SUMPRODUCT(...)</code>, mở <em>Data → Solver</em>, chọn <em>Max</em>, thêm các ràng buộc và chọn phương pháp <em>Simplex LP</em>.
-          </p>
+    <!-- ===== Bài giảng Slide dạng PowerPoint (2 phần) ===== -->
+    <section id="lp-slides-section">
+      <h2>Bài giảng Slide: Lý thuyết &amp; Ví dụ minh họa</h2>
+      <div class="ppt-deck" id="lp-ppt-deck" tabindex="0" aria-label="Trình chiếu Quy hoạch tuyến tính dạng PowerPoint">
+        <div class="ppt-ribbon">
+          <div class="ppt-part-tabs" role="tablist" aria-label="Chuyển phần bài giảng">
+            <button type="button" class="ppt-part-btn active" data-ppt-part="1" data-ppt-goto="0">Phần 1: Lý thuyết ngắn gọn (Slide 1–3)</button>
+            <button type="button" class="ppt-part-btn" data-ppt-part="2" data-ppt-goto="3">Phần 2: Ví dụ minh họa &amp; Phương pháp (Slide 4–6)</button>
+          </div>
+          <div class="ppt-ribbon-right">
+            <span class="ppt-counter" id="ppt-counter">Slide 1 / 6</span>
+            <button type="button" class="btn btn-outline btn-sm" id="ppt-fullscreen" aria-label="Bật hoặc tắt chế độ toàn màn hình">⛶ Toàn màn hình</button>
+          </div>
         </div>
 
-        <div class="card">
-          <h3>Video hướng dẫn Excel Solver</h3>
-          <p class="note">Hướng dẫn thiết lập bảng tính và chạy Solver cho bài toán quy hoạch tuyến tính.</p>
-          <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video giải quy hoạch tuyến tính bằng Excel Solver</small>
+        <div class="ppt-stage">
+          <!-- Slide 1 -->
+          <article class="ppt-slide active" data-part="1" data-slide-title="Khái niệm &amp; Mô hình">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge">PHẦN 1 · LÝ THUYẾT</span>
+              <h3>1. Khái niệm &amp; Mô hình bài toán Quy hoạch tuyến tính</h3>
+            </header>
+            <div class="ppt-slide-body ppt-cols">
+              <div class="ppt-box">
+                <h4>Khái niệm &amp; 3 thành phần cốt lõi</h4>
+                <p><strong>Quy hoạch tuyến tính (QHTT)</strong> là bài toán tìm phương án tối ưu (\(\max\) hoặc \(\min\)) của một hàm mục tiêu tuyến tính trên hệ ràng buộc tuyến tính.</p>
+                <ul class="ppt-list">
+                  <li><strong>Biến quyết định:</strong> \(x_1, x_2, \dots, x_n\) (sản lượng, nguồn lực…).</li>
+                  <li><strong>Hàm mục tiêu:</strong> \(Z = c_1x_1 + c_2x_2 + \dots + c_nx_n \to \max/\min\).</li>
+                  <li><strong>Hệ ràng buộc:</strong> các bất phương trình / phương trình tuyến tính và điều kiện không âm \(x_j \ge 0\).</li>
+                </ul>
+              </div>
+              <div class="ppt-box ppt-box-tint">
+                <h4>Dạng ma trận &amp; Ý nghĩa trong 2 biến</h4>
+                <div class="ppt-formula-card">
+                  \[
+                    \begin{cases}
+                      Z = C^T X \to \max \text{ (hoặc } \min) \\
+                      A X \le B \quad (\text{hoặc } \ge,\; =) \\
+                      X \ge 0
+                    \end{cases}
+                  \]
+                </div>
+                <p style="margin-bottom:0">
+                  Với bài toán <strong>2 biến</strong> \((x_1, x_2)\), mỗi ràng buộc \(a_1 x_1 + a_2 x_2 \le b\) xác định một <strong>nửa mặt phẳng</strong>. Giao của các nửa mặt phẳng tạo thành <strong>miền nghiệm \(D\)</strong>.
+                </p>
+              </div>
             </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 1 / 6</span>
+            </footer>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="ppt-slide" data-part="1" data-slide-title="Cơ sở hình học">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge">PHẦN 1 · LÝ THUYẾT</span>
+              <h3>2. Cơ sở phương pháp hình học &amp; Định lý cực biên</h3>
+            </header>
+            <div class="ppt-slide-body ppt-cols">
+              <div class="ppt-box">
+                <h4>Định lý cơ bản của Quy hoạch tuyến tính</h4>
+                <p class="ppt-highlight">
+                  Nếu miền nghiệm \(D\) khác rỗng, bị chặn và bài toán có nghiệm tối ưu thì <strong>giá trị tối ưu luôn đạt được tại ít nhất một đỉnh cực biên</strong> của miền \(D\).
+                </p>
+                <h4>4 trường hợp nghiệm thường gặp</h4>
+                <ul class="ppt-list">
+                  <li><strong>Nghiệm duy nhất:</strong> \(Z\) đạt tối ưu tại đúng 1 đỉnh.</li>
+                  <li><strong>Vô số nghiệm:</strong> đường mức \(Z\) song song cạnh biên tối ưu.</li>
+                  <li><strong>Không bị chặn:</strong> \(Z \to +\infty\) (hoặc \(-\infty\)) trên \(D\).</li>
+                  <li><strong>Vô nghiệm:</strong> miền \(D = \varnothing\) (ràng buộc mâu thuẫn).</li>
+                </ul>
+              </div>
+              <div class="ppt-box ppt-svg-box">
+                <h4>Minh họa hình học miền nghiệm lồi \(D\)</h4>
+                <svg class="ppt-svg" viewBox="0 0 420 268" role="img" aria-label="Minh họa hình học miền nghiệm lồi và đỉnh tối ưu">
+                  <defs>
+                    <marker id="ppt-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                    </marker>
+                    <marker id="ppt-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                    </marker>
+                  </defs>
+                  <!-- Lưới nhẹ -->
+                  <g stroke="#e2e8f0" stroke-width="1">
+                    <line x1="50" y1="60" x2="380" y2="60"/>
+                    <line x1="50" y1="115" x2="380" y2="115"/>
+                    <line x1="50" y1="170" x2="380" y2="170"/>
+                    <line x1="125" y1="25" x2="125" y2="230"/>
+                    <line x1="200" y1="25" x2="200" y2="230"/>
+                    <line x1="275" y1="25" x2="275" y2="230"/>
+                    <line x1="350" y1="25" x2="350" y2="230"/>
+                  </g>
+                  <!-- Miền nghiệm D -->
+                  <polygon points="50,230 50,85 175,65 275,145 275,230" fill="rgba(30, 58, 138, 0.16)" stroke="#1e3a8a" stroke-width="2.2"/>
+                  <!-- Trục tọa độ -->
+                  <line x1="30" y1="230" x2="395" y2="230" stroke="#334155" stroke-width="2" marker-end="url(#ppt-arrow)"/>
+                  <line x1="50" y1="248" x2="50" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#ppt-arrow)"/>
+                  <!-- Đường mức hàm mục tiêu -->
+                  <line x1="65" y1="108" x2="245" y2="216" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+                  <line x1="78" y1="7" x2="298" y2="139" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 4"/>
+                  <line x1="128" y1="158" x2="155" y2="112" stroke="#d97706" stroke-width="2" marker-end="url(#ppt-arrow-gold)"/>
+                  <!-- Các đỉnh -->
+                  <circle cx="50" cy="230" r="4" fill="#1e3a8a"/>
+                  <circle cx="50" cy="85" r="4.5" fill="#1e3a8a"/>
+                  <circle cx="275" cy="145" r="4.5" fill="#1e3a8a"/>
+                  <circle cx="275" cy="230" r="4" fill="#1e3a8a"/>
+                  <circle cx="175" cy="65" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+                  <!-- Nhãn -->
+                  <text x="385" y="246" font-size="13" font-weight="700" fill="#334155">x₁</text>
+                  <text x="28" y="26" font-size="13" font-weight="700" fill="#334155">x₂</text>
+                  <text x="33" y="245" font-size="12" fill="#334155">O</text>
+                  <text x="33" y="88" font-size="12" font-weight="700" fill="#1e3a8a">A</text>
+                  <text x="166" y="48" font-size="12" font-weight="700" fill="#0f172a">B ★ (Đỉnh tối ưu)</text>
+                  <text x="284" y="150" font-size="12" font-weight="700" fill="#1e3a8a">C</text>
+                  <text x="272" y="247" font-size="12" font-weight="700" fill="#1e3a8a">D'</text>
+                  <text x="72" y="196" font-size="13" font-weight="700" fill="#1e3a8a">Miền D</text>
+                  <text x="162" y="142" font-size="11" font-weight="600" fill="#b45309">Hướng tăng Z</text>
+                  <text x="98" y="18" font-size="11" font-weight="700" fill="#b45309">Z = Z*</text>
+                </svg>
+              </div>
+            </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 2 / 6</span>
+            </footer>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="ppt-slide" data-part="1" data-slide-title="Quy trình 4 bước">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge">PHẦN 1 · LÝ THUYẾT</span>
+              <h3>3. Phương pháp thực hiện giải bài toán QHTT (4 bước)</h3>
+            </header>
+            <div class="ppt-slide-body">
+              <div class="ppt-steps-grid">
+                <div class="ppt-step-card">
+                  <span class="ppt-step-num">Bước 1</span>
+                  <h4>Mô hình hóa bài toán</h4>
+                  <p>Đặt biến quyết định \(x_1, x_2\), lập hàm mục tiêu \(Z\) (\(\max/\min\)) và viết đầy đủ các bất phương trình ràng buộc.</p>
+                </div>
+                <div class="ppt-step-card">
+                  <span class="ppt-step-num">Bước 2</span>
+                  <h4>Xác định miền nghiệm \(D\)</h4>
+                  <p>Vẽ các đường biên \(a_1x_1 + a_2x_2 = b\) trên \(Ox_1x_2\), xét dấu để gạch bỏ phần không thỏa mãn, thu được miền \(D\).</p>
+                </div>
+                <div class="ppt-step-card">
+                  <span class="ppt-step-num">Bước 3</span>
+                  <h4>Tìm tọa độ các đỉnh cực biên</h4>
+                  <p>Giải hệ 2 phương trình tuyến tính tại giao điểm các cặp đường biên nằm trên bờ miền nghiệm \(D\).</p>
+                </div>
+                <div class="ppt-step-card">
+                  <span class="ppt-step-num">Bước 4</span>
+                  <h4>So sánh \(Z\) &amp; Kết luận</h4>
+                  <p>Tính giá trị \(Z\) tại từng đỉnh, chọn đỉnh cho giá trị lớn nhất (hoặc nhỏ nhất) và nêu phương án tối ưu.</p>
+                </div>
+              </div>
+              <div class="ppt-note-banner">
+                <strong>Mở rộng thực hành:</strong> Với bài toán nhiều biến (\(n &gt; 2\)), thay cho vẽ hình học ta dùng <strong>Thuật toán Đơn hình (Simplex LP)</strong> hoặc công cụ <strong>Excel Solver</strong>.
+              </div>
+            </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 3 / 6</span>
+            </footer>
+          </article>
+
+          <!-- Slide 4 -->
+          <article class="ppt-slide" data-part="2" data-slide-title="Đề bài &amp; Mô hình">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge ppt-badge-accent">PHẦN 2 · VÍ DỤ MINH HỌA</span>
+              <h3>4. Đề bài &amp; Bước 1: Thiết lập mô hình toán học</h3>
+            </header>
+            <div class="ppt-slide-body ppt-cols">
+              <div class="ppt-box">
+                <h4>Đề bài thực tế</h4>
+                <p>Một doanh nghiệp sản xuất 2 loại sản phẩm <strong>SP 1</strong> và <strong>SP 2</strong> với mức lãi và định mức sử dụng nguồn lực như sau:</p>
+                <table class="data-table" style="margin-top:8px">
+                  <thead>
+                    <tr><th>Yếu tố</th><th>SP 1 (\(x_1\))</th><th>SP 2 (\(x_2\))</th><th>Giới hạn</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Giờ gia công</td><td>2 giờ</td><td>1 giờ</td><td>\(\le 100\) giờ</td></tr>
+                    <tr><td>Nguyên liệu</td><td>1 đv</td><td>1 đv</td><td>\(\le 80\) đv</td></tr>
+                    <tr><td>Nhu cầu SP 1</td><td>1</td><td>0</td><td>\(\le 40\) nghìn</td></tr>
+                    <tr class="highlight-row"><td>Lợi nhuận</td><td>40 tr/nghìn</td><td>30 tr/nghìn</td><td><strong>Tìm Max Z</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ppt-box ppt-box-tint">
+                <h4>Bước 1: Lập mô hình QHTT</h4>
+                <p>Gọi \(x_1, x_2 \ge 0\) (nghìn sản phẩm) lần lượt là sản lượng SP 1 và SP 2 cần sản xuất.</p>
+                <div class="ppt-formula-card">
+                  \[
+                    \max Z = 40x_1 + 30x_2
+                  \]
+                  \[
+                    \begin{cases}
+                      2x_1 + x_2 \le 100 & (d_1) \\
+                      x_1 + x_2 \le 80 & (d_2) \\
+                      x_1 \le 40 & (d_3) \\
+                      x_1 \ge 0,\; x_2 \ge 0
+                    \end{cases}
+                  \]
+                </div>
+              </div>
+            </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 4 / 6</span>
+            </footer>
+          </article>
+
+          <!-- Slide 5 -->
+          <article class="ppt-slide" data-part="2" data-slide-title="Miền nghiệm &amp; Đỉnh">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge ppt-badge-accent">PHẦN 2 · VÍ DỤ MINH HỌA</span>
+              <h3>5. Bước 2 &amp; Bước 3: Xác định miền nghiệm và các đỉnh</h3>
+            </header>
+            <div class="ppt-slide-body ppt-cols">
+              <div class="ppt-box">
+                <h4>Bước 2: Vẽ các đường biên</h4>
+                <ul class="ppt-list">
+                  <li>\((d_1): 2x_1 + x_2 = 100\) qua \((0, 100)\) và \((50, 0)\).</li>
+                  <li>\((d_2): x_1 + x_2 = 80\) qua \((0, 80)\) và \((80, 0)\).</li>
+                  <li>\((d_3): x_1 = 40\) song song trục \(Ox_2\).</li>
+                  <li>Thử \(O(0,0)\) thỏa mãn cả 3 bất phương trình \(\Rightarrow\) miền nghiệm là ngũ giác \(OABCD\).</li>
+                </ul>
+                <h4>Bước 3: Giải hệ tìm tọa độ các đỉnh</h4>
+                <ul class="ppt-list" style="margin-bottom:0">
+                  <li>\(O(0, 0)\), \(A(0, 80)\), \(D(40, 0)\).</li>
+                  <li>\(B = (d_1) \cap (d_2)\): \(\begin{cases}2x_1 + x_2 = 100\\ x_1 + x_2 = 80\end{cases} \Rightarrow \mathbf{B(20, 60)}\).</li>
+                  <li>\(C = (d_1) \cap (d_3)\): \(\begin{cases}2x_1 + x_2 = 100\\ x_1 = 40\end{cases} \Rightarrow \mathbf{C(40, 20)}\).</li>
+                </ul>
+              </div>
+              <div class="ppt-box ppt-svg-box">
+                <h4>Đồ thị miền nghiệm ngũ giác \(OABCD\)</h4>
+                <svg class="ppt-svg" viewBox="0 0 430 278" role="img" aria-label="Đồ thị miền nghiệm bài toán tối đa hóa lợi nhuận OABCD">
+                  <defs>
+                    <marker id="ppt-arrow-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                    </marker>
+                  </defs>
+                  <!-- Lưới -->
+                  <g stroke="#e2e8f0" stroke-width="1">
+                    <line x1="52" y1="55" x2="376" y2="55"/>
+                    <line x1="52" y1="93" x2="376" y2="93"/>
+                    <line x1="52" y1="131" x2="376" y2="131"/>
+                    <line x1="52" y1="169" x2="376" y2="169"/>
+                    <line x1="52" y1="207" x2="376" y2="207"/>
+                    <line x1="124" y1="36" x2="124" y2="245"/>
+                    <line x1="196" y1="36" x2="196" y2="245"/>
+                    <line x1="268" y1="36" x2="268" y2="245"/>
+                    <line x1="340" y1="36" x2="340" y2="245"/>
+                  </g>
+                  <!-- Miền nghiệm OABCD -->
+                  <polygon points="52,245 52,93 124,131 196,207 196,245" fill="rgba(30, 58, 138, 0.18)" stroke="#1e3a8a" stroke-width="2"/>
+                  <!-- Trục tọa độ -->
+                  <line x1="34" y1="245" x2="395" y2="245" stroke="#334155" stroke-width="2" marker-end="url(#ppt-arrow-ex)"/>
+                  <line x1="52" y1="262" x2="52" y2="20" stroke="#334155" stroke-width="2" marker-end="url(#ppt-arrow-ex)"/>
+                  <!-- Các đường biên -->
+                  <line x1="52" y1="55" x2="232" y2="245" stroke="#2563eb" stroke-width="2"/>
+                  <line x1="52" y1="93" x2="340" y2="245" stroke="#0d9488" stroke-width="2"/>
+                  <line x1="196" y1="42" x2="196" y2="245" stroke="#9333ea" stroke-width="2"/>
+                  <!-- Đường mức tối ưu 40x1 + 30x2 = 2600 -->
+                  <line x1="52" y1="80" x2="286" y2="245" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
+                  <!-- Các đỉnh -->
+                  <circle cx="52" cy="245" r="4" fill="#1e3a8a"/>
+                  <circle cx="52" cy="93" r="4.5" fill="#1e3a8a"/>
+                  <circle cx="196" cy="207" r="4.5" fill="#1e3a8a"/>
+                  <circle cx="196" cy="245" r="4.5" fill="#1e3a8a"/>
+                  <circle cx="124" cy="131" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+                  <!-- Nhãn trục & đỉnh -->
+                  <text x="388" y="262" font-size="12" font-weight="700" fill="#334155">x₁</text>
+                  <text x="30" y="26" font-size="12" font-weight="700" fill="#334155">x₂</text>
+                  <text x="36" y="260" font-size="11" fill="#334155">O</text>
+                  <text x="23" y="59" font-size="11" fill="#334155">100</text>
+                  <text x="28" y="97" font-size="11" fill="#334155">80</text>
+                  <text x="58" y="114" font-size="11" font-weight="700" fill="#1e3a8a">A(0, 80)</text>
+                  <text x="130" y="118" font-size="11" font-weight="700" fill="#0f172a">B(20, 60) ★</text>
+                  <text x="188" y="213" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="end">C(40, 20)</text>
+                  <text x="190" y="238" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="end">D(40, 0)</text>
+                  <text x="190" y="262" font-size="11" fill="#334155">40</text>
+                  <text x="228" y="262" font-size="11" fill="#334155">50</text>
+                  <text x="334" y="262" font-size="11" fill="#334155">80</text>
+                  <text x="86" y="68" font-size="11" font-weight="600" fill="#2563eb">d₁</text>
+                  <text x="294" y="212" font-size="11" font-weight="600" fill="#0d9488">d₂</text>
+                  <text x="202" y="56" font-size="11" font-weight="600" fill="#9333ea">d₃</text>
+                  <text x="292" y="238" font-size="11" font-weight="700" fill="#b45309">Z* = 2600</text>
+                  <text x="72" y="190" font-size="12" font-weight="700" fill="#1e3a8a">Miền D</text>
+                </svg>
+              </div>
+            </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 5 / 6</span>
+            </footer>
+          </article>
+
+          <!-- Slide 6 -->
+          <article class="ppt-slide" data-part="2" data-slide-title="Kết luận &amp; Solver">
+            <header class="ppt-slide-header">
+              <span class="ppt-badge ppt-badge-accent">PHẦN 2 · VÍ DỤ MINH HỌA</span>
+              <h3>6. Bước 4: Đánh giá các đỉnh, Kết luận &amp; Excel Solver</h3>
+            </header>
+            <div class="ppt-slide-body ppt-cols">
+              <div class="ppt-box">
+                <h4>Bước 4: Tính \(Z = 40x_1 + 30x_2\) tại 5 đỉnh</h4>
+                <table class="data-table" style="margin-top:8px">
+                  <thead>
+                    <tr><th>Đỉnh</th><th>\((x_1, x_2)\)</th><th>Giá trị \(Z\)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>O</td><td>\((0, 0)\)</td><td>\(0\)</td></tr>
+                    <tr><td>A</td><td>\((0, 80)\)</td><td>\(2400\)</td></tr>
+                    <tr class="highlight-row"><td>B ★</td><td>\((20, 60)\)</td><td>\(2600\) (Max)</td></tr>
+                    <tr><td>C</td><td>\((40, 20)\)</td><td>\(2200\)</td></tr>
+                    <tr><td>D</td><td>\((40, 0)\)</td><td>\(1600\)</td></tr>
+                  </tbody>
+                </table>
+                <p class="ppt-highlight" style="margin-top:10px;margin-bottom:0">
+                  <strong>Kết luận:</strong> Sản xuất <strong>20 nghìn SP 1</strong> và <strong>60 nghìn SP 2</strong> để đạt lợi nhuận tối đa <strong>2.600 triệu đồng</strong>.
+                </p>
+              </div>
+              <div class="ppt-box ppt-box-tint">
+                <h4>Thực hiện bằng Excel Solver</h4>
+                <ol class="ppt-list ppt-ol">
+                  <li>Đặt 2 ô biến quyết định (<code>B2:C2</code> cho \(x_1, x_2\)).</li>
+                  <li>Tính hàm mục tiêu bằng <code>=SUMPRODUCT(B4:C4, B2:C2)</code>.</li>
+                  <li>Vào <strong>Data → Solver</strong>, chọn <em>Max</em> và vùng biến <code>B2:C2</code>.</li>
+                  <li>Thêm các ràng buộc, chọn <em>Simplex LP</em> → bấm <strong>Solve</strong>.</li>
+                </ol>
+                <button type="button" class="btn btn-primary btn-sm" id="ppt-run-sim">Chạy thử ví dụ trên mô phỏng ↓</button>
+              </div>
+            </div>
+            <footer class="ppt-slide-footer">
+              <span>Phòng thí nghiệm Quy hoạch tuyến tính · Ma trận &amp; Ứng dụng</span>
+              <span>Slide 6 / 6</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="ppt-controls">
+          <button type="button" class="btn btn-outline btn-sm" id="ppt-prev">◀ Slide trước</button>
+          <div class="ppt-nav-pills" id="ppt-nav-pills" aria-label="Chọn nhanh slide">
+            <button type="button" class="ppt-pill active" data-ppt-goto="0">1. Khái niệm</button>
+            <button type="button" class="ppt-pill" data-ppt-goto="1">2. Hình học</button>
+            <button type="button" class="ppt-pill" data-ppt-goto="2">3. Quy trình</button>
+            <button type="button" class="ppt-pill" data-ppt-goto="3">4. Đề bài</button>
+            <button type="button" class="ppt-pill" data-ppt-goto="4">5. Miền nghiệm</button>
+            <button type="button" class="ppt-pill" data-ppt-goto="5">6. Kết luận</button>
           </div>
+          <button type="button" class="btn btn-primary btn-sm" id="ppt-next">Slide tiếp ▶</button>
         </div>
       </div>
     </section>
 
     <!-- ===== Phòng thí nghiệm tương tác JavaScript ===== -->
-    <section>
+    <section id="lp-lab-section">
       <h2>Mô phỏng giải Quy hoạch tuyến tính 2 biến</h2>
       <div class="lab-panel" id="lp-lab">
         <div class="preset-bar">
@@ -122,7 +453,13 @@
 
   <!-- ===== CHÂN TRANG ===== -->
   <footer class="site-footer">
-    <p>© 2026 · Nhóm thực hiện · Trường Đại học Luật TP.HCM</p>
+    <div class="footer-inner">
+      <p class="footer-title">Trang web này được tạo bởi:</p>
+      <p>Nội dung: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p>Hình ảnh, tham khảo: ChatGPT, Claude, Google</p>
+      <p>Thiết kế: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p class="footer-thanks">Cảm ơn bạn đã ghé thăm</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

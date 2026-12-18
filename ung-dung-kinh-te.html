@@ -7,6 +7,9 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- MathJax: hiển thị công thức ma trận viết bằng LaTeX -->
@@ -17,7 +20,7 @@
 </head>
 <body>
 
-  <!-- ===== MENU (giống hệt nhau ở cả 7 trang) ===== -->
+  <!-- ===== MENU (giống hệt nhau ở cả 6 trang) ===== -->
   <header class="site-header">
     <a class="logo" href="index.html"><img class="logo-icon" src="assets/images/favicon.png?v=2" alt="" width="30" height="30"> MA TRẬN</a>
     <button class="menu-toggle" aria-label="Mở menu">☰</button>
@@ -27,52 +30,52 @@
       <a href="phep-toan.html">Phép toán</a>
       <a href="ung-dung-kinh-te.html">Ứng dụng kinh tế</a>
       <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
-      <a href="kho-luu-tru.html">Kho lưu trữ</a>
       <a href="tong-ket.html">Tổng kết</a>
     </nav>
   </header>
 
   <main class="container">
-    <h1>Ứng dụng trong kinh tế</h1>
-    <p class="page-lead">
-      Ba ứng dụng trọng tâm của đại số tuyến tính trong phân tích kinh tế: giải hệ phương trình,
-      xác định điểm cân bằng cung – cầu thị trường và cân đối liên ngành Input–Output (Leontief).
-    </p>
+    <section class="page-hero">
+      <span class="hero-kicker">Chuyên đề 03 · Mô hình kinh tế</span>
+      <h1>Ứng dụng trong kinh tế</h1>
+      <p class="page-lead">
+        Ba ứng dụng trọng tâm của đại số tuyến tính trong phân tích kinh tế: giải hệ phương trình,
+        xác định điểm cân bằng cung – cầu thị trường và cân đối liên ngành Input–Output (Leontief).
+      </p>
+      <div class="hero-chips">
+        <a class="hero-chip" href="#econ-videos">🎬 3 Video chuyên đề</a>
+        <a class="hero-chip" href="#econ-lab-section">📈 Thực hành mô phỏng</a>
+      </div>
+    </section>
 
-    <section>
+    <section id="econ-videos">
       <h2>Video chuyên đề ứng dụng</h2>
       <div class="grid">
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Ứng dụng 01</span>
           <h3>1. Giải hệ phương trình tuyến tính</h3>
           <p class="note">Viết hệ dưới dạng \( AX = B \), suy ra \( X = A^{-1}B \) (hoặc dùng quy tắc Cramer).</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video giải hệ AX = B</small>
-            </div>
+            <video src="assets/videos/Giai-he-phuong-trinh-tuyen-tinh.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Ứng dụng 02</span>
           <h3>2. Mô hình cân bằng thị trường</h3>
           <p class="note">Cho cung bằng cầu \( Q_s = Q_d \) ở từng mặt hàng để tìm giá và lượng cân bằng.</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video mô hình cân bằng thị trường</small>
-            </div>
+            <video src="assets/videos/Mo-hinh-can-bang-thi-truong.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Ứng dụng 03</span>
           <h3>3. Mô hình Input–Output (Leontief)</h3>
           <p class="note">\( X = (I - A)^{-1} D \). Trong đó \(A\) là ma trận hệ số kỹ thuật, \(D\) là cầu cuối cùng.</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video mô hình Input–Output</small>
-            </div>
+            <video src="assets/videos/%20Mo-hinh-Input%E2%80%93Output(Leontief).mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
@@ -80,7 +83,7 @@
     </section>
 
     <!-- ===== Công cụ mô phỏng kinh tế ===== -->
-    <section>
+    <section id="econ-lab-section">
       <h2>Thực hành tính toán các mô hình kinh tế</h2>
       <div class="lab-panel" id="econ-lab">
         <div class="tabs">
@@ -224,7 +227,13 @@
 
   <!-- ===== CHÂN TRANG ===== -->
   <footer class="site-footer">
-    <p>© 2026 · Nhóm thực hiện · Trường Đại học Luật TP.HCM</p>
+    <div class="footer-inner">
+      <p class="footer-title">Trang web này được tạo bởi:</p>
+      <p>Nội dung: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p>Hình ảnh, tham khảo: ChatGPT, Claude, Google</p>
+      <p>Thiết kế: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p class="footer-thanks">Cảm ơn bạn đã ghé thăm</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

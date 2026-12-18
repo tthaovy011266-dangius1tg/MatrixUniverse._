@@ -1117,9 +1117,9 @@
       const maxX = maxCoord;
       const maxY = maxCoord;
 
-      const padL = 52;
+      const padL = 54;
       const padR = 24;
-      const padT = 24;
+      const padT = 30;
       const padB = 42;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
@@ -1262,12 +1262,13 @@
 
       // Nhãn trục
       ctx.fillStyle = "#334155";
-      ctx.font = "12px sans-serif";
-      ctx.fillText("x₂", 18, padT + 8);
+      ctx.font = "600 12px sans-serif";
+      ctx.fillText("x₂", toX(0) - 6, 16);
       ctx.fillText("x₁", W - padR - 14, H - 14);
+      ctx.font = "12px sans-serif";
       ctx.fillText(`0`, toX(0) - 14, toY(0) + 14);
       ctx.fillText(fmt(maxX, 1), W - padR - 26, toY(0) + 14);
-      ctx.fillText(fmt(maxY, 1), toX(0) - 34, padT + 10);
+      ctx.fillText(fmt(maxY, 1), toX(0) - 36, padT + 10);
     }
 
     function solveLP() {
@@ -1373,6 +1374,106 @@
 
     renderConstraints();
     solveLP();
+  }
+
+  /* =======================================================================
+     4B. TRÌNH CHIẾU SLIDE DẠNG POWERPOINT (TRANG PHÒNG THÍ NGHIỆM)
+     ======================================================================= */
+  function initPptDeck() {
+    const deck = document.getElementById("lp-ppt-deck");
+    if (!deck) return;
+
+    const slides = Array.from(deck.querySelectorAll(".ppt-slide"));
+    const partBtns = Array.from(deck.querySelectorAll(".ppt-part-btn"));
+    const pills = Array.from(deck.querySelectorAll(".ppt-pill"));
+    const counterEl = document.getElementById("ppt-counter");
+    const prevBtn = document.getElementById("ppt-prev");
+    const nextBtn = document.getElementById("ppt-next");
+    const fsBtn = document.getElementById("ppt-fullscreen");
+    const runSimBtn = document.getElementById("ppt-run-sim");
+
+    let currentIdx = 0;
+
+    function showSlide(idx) {
+      if (slides.length === 0) return;
+      currentIdx = (idx + slides.length) % slides.length;
+      const activeSlide = slides[currentIdx];
+      const activePart = activeSlide.getAttribute("data-part");
+
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentIdx));
+      pills.forEach((p, i) => p.classList.toggle("active", i === currentIdx));
+      partBtns.forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-ppt-part") === activePart));
+
+      if (counterEl) {
+        counterEl.textContent = `Slide ${currentIdx + 1} / ${slides.length}`;
+      }
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentIdx === slides.length - 1;
+
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise([activeSlide]).catch(() => {});
+      }
+    }
+
+    partBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        showSlide(Number(btn.getAttribute("data-ppt-goto")) || 0);
+      });
+    });
+
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        showSlide(Number(pill.getAttribute("data-ppt-goto")) || 0);
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      if (currentIdx > 0) showSlide(currentIdx - 1);
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      if (currentIdx < slides.length - 1) showSlide(currentIdx + 1);
+    });
+
+    deck.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        if (currentIdx < slides.length - 1) {
+          e.preventDefault();
+          showSlide(currentIdx + 1);
+        }
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        if (currentIdx > 0) {
+          e.preventDefault();
+          showSlide(currentIdx - 1);
+        }
+      }
+    });
+
+    if (fsBtn) {
+      fsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          deck.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        fsBtn.textContent = document.fullscreenElement === deck ? "✕ Thoát toàn màn hình" : "⛶ Toàn màn hình";
+      });
+    }
+
+    if (runSimBtn) {
+      runSimBtn.addEventListener("click", () => {
+        if (document.fullscreenElement === deck) {
+          document.exitFullscreen?.().catch(() => {});
+        }
+        const profitPreset = document.querySelector('#lp-lab [data-lp-preset="profit"]');
+        profitPreset?.click();
+        document.getElementById("lp-lab")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    showSlide(0);
   }
 
   /* =======================================================================
@@ -1517,6 +1618,7 @@
     initMatrixCalculator();
     initEconLab();
     initLPLab();
+    initPptDeck();
     initQuiz();
   });
 })();

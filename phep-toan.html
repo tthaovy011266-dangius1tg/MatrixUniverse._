@@ -7,6 +7,9 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- MathJax: hiển thị công thức ma trận viết bằng LaTeX -->
@@ -17,7 +20,7 @@
 </head>
 <body>
 
-  <!-- ===== MENU (giống hệt nhau ở cả 7 trang) ===== -->
+  <!-- ===== MENU (giống hệt nhau ở cả 6 trang) ===== -->
   <header class="site-header">
     <a class="logo" href="index.html"><img class="logo-icon" src="assets/images/favicon.png?v=2" alt="" width="30" height="30"> MA TRẬN</a>
     <button class="menu-toggle" aria-label="Mở menu">☰</button>
@@ -27,95 +30,87 @@
       <a href="phep-toan.html">Phép toán</a>
       <a href="ung-dung-kinh-te.html">Ứng dụng kinh tế</a>
       <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
-      <a href="kho-luu-tru.html">Kho lưu trữ</a>
       <a href="tong-ket.html">Tổng kết</a>
     </nav>
   </header>
 
   <main class="container">
-    <h1>Phép toán ma trận</h1>
-    <p class="page-lead">
-      7 phép toán cơ bản trên ma trận kèm công thức, video hướng dẫn và máy tính ma trận tương tác trực tiếp ngay bên dưới.
-    </p>
+    <section class="page-hero">
+      <span class="hero-kicker">Chuyên đề 02 · Phép toán cơ bản</span>
+      <h1>Phép toán ma trận</h1>
+      <p class="page-lead">
+        7 phép toán cơ bản trên ma trận kèm công thức, video hướng dẫn và máy tính ma trận tương tác trực tiếp ngay bên dưới.
+      </p>
+      <div class="hero-chips">
+        <a class="hero-chip" href="#video-operations">🎬 7 Video hướng dẫn</a>
+        <a class="hero-chip" href="#calculator-section">🧮 Máy tính ma trận</a>
+      </div>
+    </section>
 
-    <section>
+    <section id="video-operations">
       <h2>Video hướng dẫn 7 phép toán</h2>
       <div class="grid-2">
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 01</span>
           <h3>1. Cộng hai ma trận</h3>
           <p class="note">Hai ma trận phải cùng cỡ. \( (A+B)_{ij} = a_{ij} + b_{ij} \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video phép cộng hai ma trận</small>
-            </div>
+            <video src="assets/videos/cong-2-mt.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 02</span>
           <h3>2. Trừ hai ma trận</h3>
           <p class="note">Hai ma trận phải cùng cỡ. \( (A-B)_{ij} = a_{ij} - b_{ij} \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video phép trừ hai ma trận</small>
-            </div>
+            <video src="assets/videos/tru-2-mt.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 03</span>
           <h3>3. Nhân ma trận với một số</h3>
           <p class="note">\( (kA)_{ij} = k \cdot a_{ij} \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video nhân ma trận với một số</small>
-            </div>
+            <video src="assets/videos/nhan-ma-tran-voi-1-so.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 04</span>
           <h3>4. Nhân hai ma trận</h3>
           <p class="note">Điều kiện: số cột của \(A\) bằng số hàng của \(B\). \( (AB)_{ij} = \sum_k a_{ik} b_{kj} \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video phép nhân hai ma trận</small>
-            </div>
+            <video src="assets/videos/nhan-hai-ma-tran.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 05</span>
           <h3>5. Ma trận chuyển vị</h3>
           <p class="note">Đổi hàng thành cột: \( (A^T)_{ij} = a_{ji} \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video ma trận chuyển vị</small>
-            </div>
+            <video src="assets/videos/ma-tran-chuyen-vi.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 06</span>
           <h3>6. Định thức</h3>
           <p class="note">Chỉ tính được với ma trận vuông. Ví dụ cấp 2: \( \det A = ad - bc \)</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video tính định thức</small>
-            </div>
+            <video src="assets/videos/Dinh-thuc.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card video-card">
+          <span class="card-kicker">Phép toán 07</span>
           <h3>7. Ma trận nghịch đảo</h3>
           <p class="note">Tồn tại khi \( \det A \neq 0 \). Khi đó \( A^{-1} = \frac{1}{\det A}\, C^T \), với \(C\) là ma trận phần bù đại số.</p>
           <div class="video-box">
-            <div class="placeholder">
-              <span>🎬 Video đang cập nhật</span>
-              <small>Chèn iframe video tìm ma trận nghịch đảo</small>
-            </div>
+            <video src="assets/videos/ma-tran-nghich-dao.mp4" controls preload="metadata" playsinline></video>
           </div>
         </div>
 
@@ -123,7 +118,7 @@
     </section>
 
     <!-- ===== Máy tính ma trận tương tác ===== -->
-    <section>
+    <section id="calculator-section">
       <h2>Máy tính 7 phép toán ma trận</h2>
       <div class="lab-panel" id="matrix-calculator">
         <div class="control-row">
@@ -200,7 +195,13 @@
 
   <!-- ===== CHÂN TRANG ===== -->
   <footer class="site-footer">
-    <p>© 2026 · Nhóm thực hiện · Trường Đại học Luật TP.HCM</p>
+    <div class="footer-inner">
+      <p class="footer-title">Trang web này được tạo bởi:</p>
+      <p>Nội dung: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p>Hình ảnh, tham khảo: ChatGPT, Claude, Google</p>
+      <p>Thiết kế: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p class="footer-thanks">Cảm ơn bạn đã ghé thăm</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>

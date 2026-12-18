@@ -7,6 +7,9 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- MathJax: hiển thị công thức ma trận viết bằng LaTeX -->
@@ -17,7 +20,7 @@
 </head>
 <body>
 
-  <!-- ===== MENU (giống hệt nhau ở cả 7 trang) ===== -->
+  <!-- ===== MENU (giống hệt nhau ở cả 6 trang) ===== -->
   <header class="site-header">
     <a class="logo" href="index.html"><img class="logo-icon" src="assets/images/favicon.png?v=2" alt="" width="30" height="30"> MA TRẬN</a>
     <button class="menu-toggle" aria-label="Mở menu">☰</button>
@@ -27,21 +30,28 @@
       <a href="phep-toan.html">Phép toán</a>
       <a href="ung-dung-kinh-te.html">Ứng dụng kinh tế</a>
       <a href="phong-thi-nghiem.html">Phòng thí nghiệm</a>
-      <a href="kho-luu-tru.html">Kho lưu trữ</a>
       <a href="tong-ket.html">Tổng kết</a>
     </nav>
   </header>
 
   <main class="container">
-    <h1>Tổng kết</h1>
-    <p class="page-lead">
-      Hệ thống lại các nội dung trọng tâm của chuyên đề Ma trận &amp; Ứng dụng trong Kinh tế,
-      lời cảm ơn, tài liệu tham khảo và phần trắc nghiệm ôn tập nhanh.
-    </p>
+    <section class="page-hero">
+      <span class="hero-kicker">Chuyên đề 05 · Tổng kết &amp; Ôn tập</span>
+      <h1>Tổng kết</h1>
+      <p class="page-lead">
+        Hệ thống lại các nội dung trọng tâm của chuyên đề Ma trận &amp; Ứng dụng trong Kinh tế,
+        lời cảm ơn, tài liệu tham khảo và phần trắc nghiệm ôn tập nhanh.
+      </p>
+      <div class="hero-chips">
+        <a class="hero-chip" href="#summary-overview">📚 Nội dung trọng tâm</a>
+        <a class="hero-chip" href="#thanks-section">💐 Lời cảm ơn</a>
+        <a class="hero-chip" href="#quiz-section">📝 Kiểm tra nhanh</a>
+      </div>
+    </section>
 
-    <section class="card">
+    <section class="card" id="summary-overview">
       <h2>Những nội dung đã trình bày</h2>
-      <ul style="padding-left:20px;margin-bottom:0">
+      <ul class="summary-list">
         <li>Khái niệm và các loại ma trận (dạng tổng quát \(3 \times 4\), \(5 \times 5\) và 6 dạng đặc biệt)</li>
         <li>7 phép toán cơ bản trên ma trận (cộng, trừ, nhân vô hướng, nhân hai ma trận, chuyển vị, định thức, nghịch đảo)</li>
         <li>Ứng dụng trong kinh tế: hệ phương trình tuyến tính \(AX = B\), cân bằng thị trường \(Q_s = Q_d\), mô hình Input–Output (Leontief)</li>
@@ -49,27 +59,27 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card thanks-card" id="thanks-section">
       <h2>Lời cảm ơn</h2>
       <p style="margin-bottom:0">
-        Nhóm xin chân thành cảm ơn Thầy/Cô …………… đã tận tình hướng dẫn, truyền đạt kiến thức và tạo điều kiện
+        Nhóm xin chân thành cảm ơn Cô Trần Thị Bảo Trâm đã tận tình hướng dẫn, truyền đạt kiến thức và tạo điều kiện
         thuận lợi để nhóm hoàn thành đề tài nghiên cứu và xây dựng website học tập này.
         Dù đã cố gắng hoàn thiện nội dung và công cụ minh họa, sản phẩm khó tránh khỏi những thiếu sót;
-        nhóm rất mong nhận được ý kiến đóng góp của Thầy/Cô và các bạn.
+        nhóm rất mong nhận được ý kiến đóng góp của Cô và các bạn.
       </p>
     </section>
 
     <section class="card">
       <h2>Tài liệu tham khảo</h2>
-      <ol style="padding-left:20px;margin-bottom:0">
-        <li>Giáo trình Toán cao cấp cho các nhà kinh tế (Phần Đại số tuyến tính) — Trường Đại học Luật TP.HCM / NXB Giáo dục <em>(nhóm cập nhật tên giáo trình cụ thể)</em>.</li>
+      <ol class="ref-list">
+        <li>Hệ thống video bài giảng và hướng dẫn giải bài tập Toán kinh tế trên nền tảng YouTube.</li>
         <li>Alpha C. Chiang &amp; Kevin Wainwright, <em>Fundamental Methods of Mathematical Economics</em>, McGraw-Hill.</li>
         <li>Wassily Leontief, <em>Input–Output Economics</em>, Oxford University Press.</li>
       </ol>
     </section>
 
     <!-- ===== Trắc nghiệm ôn tập nhanh ===== -->
-    <section>
+    <section id="quiz-section">
       <h2>Kiểm tra nhanh kiến thức</h2>
       <div class="lab-panel" id="quiz-container">
         <p class="note">Chọn đáp án đúng cho 5 câu hỏi bên dưới rồi bấm <strong>Chấm điểm</strong> để kiểm tra mức độ nắm vững bài học:</p>
@@ -80,7 +90,13 @@
 
   <!-- ===== CHÂN TRANG ===== -->
   <footer class="site-footer">
-    <p>© 2026 · Nhóm thực hiện · Trường Đại học Luật TP.HCM</p>
+    <div class="footer-inner">
+      <p class="footer-title">Trang web này được tạo bởi:</p>
+      <p>Nội dung: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p>Hình ảnh, tham khảo: ChatGPT, Claude, Google</p>
+      <p>Thiết kế: Lê Thảo Vy &amp; Ngô Khánh Vy</p>
+      <p class="footer-thanks">Cảm ơn bạn đã ghé thăm</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
